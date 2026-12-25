@@ -1,0 +1,10 @@
+# Gizli bilgiler ve veritabanı
+.env
+*.db
+# Üretilen dosyalar
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store
