@@ -1,0 +1,21 @@
+services:
+  sunucu:
+    build: ./sunucu
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?.env dosyasinda SECRET_KEY tanimlayin}
+      VERITABANI_URL: sqlite:////veri/kutuphane.db
+      TZ: Europe/Istanbul
+    volumes:
+      - veri:/veri # SQLite kalıcı hacimde
+    restart: unless-stopped
+
+  istemci:
+    build: ./istemci
+    ports:
+      - "8080:80"
+    depends_on:
+      - sunucu
+    restart: unless-stopped
+
+volumes:
+  veri:
